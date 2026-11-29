@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/Images/*",
+    "/fonts/*",
+    "/styles.css",
+    "/app.js",
+    "/site-config.js",
+    "/gate.js",
+    "/gate.css",
+    "/msf-logo.png",
+    "/robots.txt",
+    "/admin/admin.js",
+    "/admin/admin.css"
+  ]
+}

@@ -1,0 +1,34 @@
+# Cloudflare Pages project: website + API + admin, all on modernspanishfederation.org
+name = "modern-spanish-federation"
+compatibility_date = "2026-06-01"
+pages_build_output_dir = "./public"
+
+[vars]
+CANONICAL_HOST = "modernspanishfederation.org"
+
+# Public Turnstile site key (safe to commit). Create the widget in the Cloudflare
+# dashboard (Turnstile -> Add widget) and paste its SITE KEY here.
+TURNSTILE_SITE_KEY = "REPLACE_WITH_TURNSTILE_SITE_KEY"
+
+# Hard cap on one verified session. The cookie is also a browser-session cookie,
+# so closing the browser ends the session sooner.
+SESSION_MAX_HOURS = "12"
+
+# "true" lets Googlebot/Bingbot/DuckDuckBot/Applebot skip the check so the site can be
+# found in search. Leave "false" for maximum lock-down. See SECURITY.md before enabling.
+ALLOW_SEARCH_BOTS = "false"
+
+# Cloudflare Access (protects /admin and /api/admin). Fill these in after creating the
+# Access application (README step 7).
+CF_ACCESS_ISSUER = "https://YOUR-TEAM.cloudflareaccess.com"
+CF_ACCESS_AUD = "REPLACE_WITH_ACCESS_AUD_TAG"
+
+# SECRETS are NOT stored here. Set them with:
+#   npx wrangler pages secret put SESSION_SECRET --project-name=modern-spanish-federation
+#   npx wrangler pages secret put TURNSTILE_SECRET_KEY --project-name=modern-spanish-federation
+
+[[d1_databases]]
+binding = "DB"
+database_name = "modern-spanish-federation"
+database_id = "6ba074c2-c70c-45ec-81a0-a4091a786dd6"
+migrations_dir = "migrations"
