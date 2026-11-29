@@ -1,0 +1,21 @@
+{
+  "routes": [
+    {
+      "routePath": "/api/admin/:path*",
+      "mountPath": "/api/admin",
+      "method": "",
+      "module": [
+        "api/admin/[[path]].js:onRequest"
+      ]
+    },
+    {
+      "routePath": "/api/state",
+      "mountPath": "/api",
+      "method": "",
+      "module": [
+        "api/state.js:onRequest"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}

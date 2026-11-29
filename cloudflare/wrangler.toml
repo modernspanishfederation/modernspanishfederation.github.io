@@ -1,0 +1,14 @@
+name = "modern-spanish-federation-admin"
+compatibility_date = "2026-11-29"
+pages_build_output_dir = "./public"
+
+[vars]
+CF_ACCESS_ISSUER = "https://YOUR-TEAM.cloudflareaccess.com"
+CF_ACCESS_AUD = "d64df5d1c3e790a365f7eb1dfc5362cf10cabc08b89d5c97f0ca9d4620cc1384"
+ALLOWED_ORIGINS = "https://modernspanishfederation.github.io,https://modern-spanish-federation-admin.pages.dev"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "modern-spanish-federation"
+database_id = "6ba074c2-c70c-45ec-81a0-a4091a786dd6"
+migrations_dir = "migrations"

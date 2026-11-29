@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>Federation Admin</title>
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js" defer></script>
+  </head>
+  <body>
+    <header class="admin-header">
+      <a class="brand" href="/admin/">MODERN SPANISH FEDERATION</a>
+      <span>CLOUDFLARE ADMIN</span>
+    </header>
+    <main>
+      <div class="page-heading">
+        <p>MODERN SPANISH FEDERATION · ADMIN</p>
+        <h1>LEAGUE CONTROL</h1>
+      </div>
+      <p class="notice" id="admin-message" role="status" hidden></p>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div><p>CLUB DIRECTORY</p><h2>Manage clubs</h2></div>
+          <span id="club-count">0 clubs</span>
+        </div>
+        <form id="club-form" class="form-grid">
+          <input type="hidden" name="id">
+          <label>Standing
+            <select name="standingId" required>
+              <option value="la-liga">La Liga</option>
+              <option value="hypermotion">La Liga Hypermotion</option>
+            </select>
+          </label>
+          <label>Club name<input name="name" maxlength="100" required></label>
+          <label>Short code<input name="short" maxlength="8" required></label>
+          <label>Location<input name="location" maxlength="80"></label>
+          <label>Logo filename<input name="logo" maxlength="180" placeholder="logo.png"></label>
+          <label>Accent color<input name="accent" type="color" value="#f50000" required></label>
+          <div class="form-actions">
+            <button type="submit" id="save-club">Add club</button>
+            <button type="button" class="secondary" id="cancel-club" hidden>Cancel edit</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Standing</th><th>Club</th><th>Code</th><th>Actions</th></tr></thead>
+            <tbody id="clubs-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div><p>MATCH CALENDAR</p><h2>Create and edit fixtures</h2></div>
+        </div>
+        <form id="fixture-form" class="form-grid">
+          <input type="hidden" name="id">
+          <label>Standing
+            <select name="standingId" required>
+              <option value="la-liga">La Liga</option>
+              <option value="hypermotion">La Liga Hypermotion</option>
+            </select>
+          </label>
+          <label>Home club<select name="homeClubId" required></select></label>
+          <label>Away club<select name="awayClubId" required></select></label>
+          <label>Kickoff<input name="scheduledAt" type="datetime-local" required></label>
+          <div class="form-actions">
+            <button type="submit" id="save-fixture">Add fixture</button>
+            <button type="button" class="secondary" id="cancel-fixture" hidden>Cancel edit</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table class="fixtures-table">
+            <thead><tr><th>Standing</th><th>Kickoff</th><th>Match</th><th>Status</th><th>Result &amp; actions</th></tr></thead>
+            <tbody id="fixtures-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

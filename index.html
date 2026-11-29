@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="Modern Spanish Federation standings, fixtures, results and clubs.">
+    <title>Modern Spanish Federation — Standings</title>
+    <link rel="stylesheet" href="styles.css?v=12">
+    <script src="site-config.js"></script>
+    <script src="app.js?v=13" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-top">
+        <a class="brand" href="#standings" aria-label="Modern Spanish Federation home">
+          <img src="msf-logo.png" alt="">
+          <span>MODERN SPANISH FEDERATION</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button type="button" class="nav-link is-active" data-view="standings">Standings</button>
+          <button type="button" class="nav-link" data-view="fixtures">Fixtures</button>
+          <button type="button" class="nav-link" data-view="clubs">Clubs</button>
+          <a class="nav-link admin-link" data-admin-link href="https://modern-spanish-federation-admin.pages.dev/admin/">Admin</a>
+        </nav>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="league-bar">
+        <div class="league-controls">
+          <span class="league-label">LEAGUE</span>
+          <span class="league-name">Modern Spanish Federation</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="view is-visible" id="view-standings" data-page="standings">
+        <div class="main-container">
+          <section class="season-summary">
+            <h1 class="season-title">MODERN SPANISH FEDERATION · SEASON 1</h1>
+            <p class="live-data-status" id="live-data-status" role="status" hidden></p>
+            <div class="stats-grid" id="stats-grid">
+              <article class="stat-card"><p>CLUBS</p><strong id="stat-clubs">16</strong></article>
+              <article class="stat-card"><p>MATCHES PLAYED</p><strong id="stat-played">0</strong></article>
+              <article class="stat-card"><p>GOALS SCORED</p><strong id="stat-goals">0</strong></article>
+              <article class="stat-card"><p>NEXT MATCHWEEK</p><strong id="stat-next">—</strong></article>
+            </div>
+          </section>
+
+          <div class="standings-grid" id="standings-grid" aria-label="League standings"></div>
+
+          <div class="overview-grid" id="season-panels">
+            <section class="overview-card">
+              <div class="card-heading"><h3>LATEST RESULTS</h3><button type="button" data-view="fixtures">ALL RESULTS <span>↗</span></button></div>
+              <div class="card-empty" id="home-results">No results yet this season.</div>
+            </section>
+            <section class="overview-card">
+              <div class="card-heading"><h3>UPCOMING FIXTURES</h3><button type="button" data-view="fixtures">FULL SCHEDULE <span>↗</span></button></div>
+              <div class="card-empty" id="home-fixtures">No fixtures scheduled.</div>
+            </section>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="view page-view" id="view-fixtures" data-page="fixtures" hidden>
+        <div class="main-container">
+          <p class="page-kicker">MODERN SPANISH FEDERATION · SEASON 1</p>
+          <h1 class="page-title">FIXTURES &amp; RESULTS</h1>
+          <div class="fixture-section"><h2>UPCOMING</h2><div class="fixture-list" id="upcoming-fixtures"><div class="empty-panel">No upcoming fixtures scheduled.</div></div></div>
+          <div class="fixture-section"><h2>RESULTS</h2><div class="fixture-list" id="fixture-results"><div class="empty-panel">No results recorded yet.</div></div></div>
+        </div>
+      </section>
+
+      <section class="view page-view" id="view-clubs" data-page="clubs" hidden>
+        <div class="main-container">
+          <p class="page-kicker">MODERN SPANISH FEDERATION · SEASON 1</p>
+          <div id="club-grid"></div>
+          <section class="club-detail" id="club-detail" hidden>
+            <button type="button" class="back-link" data-action="all-clubs">← ALL CLUBS</button>
+            <div class="club-detail-top">
+              <div class="club-detail-identity"><span class="team-logo team-logo--detail" id="detail-mark"></span><div><p id="detail-standing"></p><p id="detail-location"></p><h1 id="detail-name"></h1></div></div>
+              <span id="detail-rank"></span>
+            </div>
+            <div class="club-detail-stats"><div><small>POINTS</small><strong id="detail-points">0</strong></div><div><small>PLAYED</small><strong id="detail-played">0</strong></div><div><small>WON</small><strong id="detail-wins">0</strong></div><div><small>DRAWN</small><strong id="detail-draws">0</strong></div><div><small>LOST</small><strong id="detail-losses">0</strong></div><div><small>GOAL DIFF</small><strong id="detail-goal-difference">0</strong></div></div>
+            <div class="club-detail-columns">
+            <section><h2>FORM</h2><div class="form-results" id="detail-form"></div><p id="detail-goal-summary">0 SCORED · 0 CONCEDED</p></section>
+            <section><h2>SEASON MATCHES</h2><div class="club-match-list" id="detail-matches"></div><small id="detail-match-count">0 PLAYED · 0 TO COME</small></section>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="footer-brand" href="#standings"><img src="msf-logo.png" alt=""><span><strong>MODERN SPANISH FEDERATION</strong><small><span id="footer-club-summary">16 clubs across 2 standings</span> · Season 1. Standings recalculate from final results — three points for a win, one for a draw.</small></span></a>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <button type="button" data-view="standings">Standings</button>
+          <button type="button" data-view="fixtures">Fixtures</button>
+          <button type="button" data-view="clubs">Clubs</button>
+          <a data-admin-link href="https://modern-spanish-federation-admin.pages.dev/admin/">Admin</a>
+        </nav>
+        <p>Season 1 · Top four qualify for the playoffs</p>
+      </div>
+    </footer>
+  </body>
+</html>
