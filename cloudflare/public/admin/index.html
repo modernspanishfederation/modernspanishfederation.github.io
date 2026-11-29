@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0a0a0a">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Federation Admin</title>
     <link rel="stylesheet" href="admin.css">
     <script src="admin.js" defer></script>
@@ -33,10 +36,10 @@
               <option value="hypermotion">La Liga Hypermotion</option>
             </select>
           </label>
-          <label>Club name<input name="name" maxlength="100" required></label>
-          <label>Short code<input name="short" maxlength="8" required></label>
-          <label>Location<input name="location" maxlength="80"></label>
-          <label>Logo filename<input name="logo" maxlength="180" placeholder="logo.png"></label>
+          <label>Club name<input name="name" maxlength="100" required autocomplete="off"></label>
+          <label>Short code<input name="short" maxlength="8" required autocomplete="off"></label>
+          <label>Location<input name="location" maxlength="80" autocomplete="off"></label>
+          <label>Logo filename<input name="logo" maxlength="180" placeholder="logo.png" autocomplete="off"></label>
           <label>Accent color<input name="accent" type="color" value="#f50000" required></label>
           <div class="form-actions">
             <button type="submit" id="save-club">Add club</button>

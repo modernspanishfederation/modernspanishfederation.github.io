@@ -36,6 +36,8 @@ export async function verifyAccess(request, env) {
   const token = request.headers.get("cf-access-jwt-assertion");
   if (!token) return { configured: true, authorized: false };
 
+  if (token.length > 8192) return { configured: true, authorized: false };
+
   try {
     const segments = token.split(".");
     if (segments.length !== 3) return { configured: true, authorized: false };
@@ -66,6 +68,13 @@ export async function verifyAccess(request, env) {
     );
     const claimAudiences = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
     const now = Math.floor(Date.now() / 1000);
+
+    if (!Number.isInteger(Number(claims.iat)) || !Number.isInteger(Number(claims.exp))) {
+      return { configured: true, authorized: false };
+    }
+    const tokenAge = now - Number(claims.iat);
+    if (tokenAge > 86400) return { configured: true, authorized: false };
+
     const validClaims = claims.iss === issuer
       && claimAudiences.includes(audience)
       && Number(claims.exp) > now

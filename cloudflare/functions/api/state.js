@@ -1,14 +1,18 @@
 import { json, errorResponse } from "../_shared/http.js";
+import { checkRateLimit, rateLimitResponse, getClientKey } from "../_shared/ratelimit.js";
+
+const ALLOWED_METHODS = new Set(["GET", "OPTIONS"]);
 
 function corsHeaders(request, env) {
   const origin = request.headers.get("Origin");
-  const allowedOrigins = (env.ALLOWED_ORIGINS || "").split(",").map((value) => value.trim());
+  const allowedOrigins = (env.ALLOWED_ORIGINS || "").split(",").map((value) => value.trim()).filter(Boolean);
   if (!origin || !allowedOrigins.includes(origin)) return {};
   return {
     "Access-Control-Allow-Origin": origin,
     "Access-Control-Allow-Methods": "GET, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, Accept",
     "Access-Control-Max-Age": "86400",
+    "Access-Control-Allow-Credentials": "false",
     "Vary": "Origin"
   };
 }
@@ -30,12 +34,18 @@ function createStats(club) {
 
 export async function onRequest({ request, env }) {
   const headers = corsHeaders(request, env);
+
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers });
   }
-  if (request.method !== "GET") {
+
+  if (!ALLOWED_METHODS.has(request.method)) {
     return json({ error: "Method not allowed." }, 405, headers);
   }
+
+  const clientKey = getClientKey(request);
+  const rl = await checkRateLimit(env, `state:${clientKey}`, 60, 60);
+  if (!rl.allowed) return rateLimitResponse();
 
   try {
     const clubResult = await env.DB.prepare(
@@ -62,6 +72,7 @@ export async function onRequest({ request, env }) {
       if (fixture.status !== "completed") continue;
       const home = clubById.get(fixture.home_club_id);
       const away = clubById.get(fixture.away_club_id);
+      if (!home || !away) continue;
       const homeGoals = Number(fixture.home_goals);
       const awayGoals = Number(fixture.away_goals);
       home.played += 1;
@@ -96,7 +107,7 @@ export async function onRequest({ request, env }) {
     for (const club of clubs) {
       club.goalDifference = club.goalsFor - club.goalsAgainst;
       club.form = club.form.slice(0, 5);
-      standings[club.standing_id].push(club);
+      if (standings[club.standing_id]) standings[club.standing_id].push(club);
     }
     for (const standing of Object.values(standings)) {
       standing.sort((a, b) => b.points - a.points

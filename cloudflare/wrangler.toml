@@ -12,3 +12,9 @@ binding = "DB"
 database_name = "modern-spanish-federation"
 database_id = "6ba074c2-c70c-45ec-81a0-a4091a786dd6"
 migrations_dir = "migrations"
+
+[[unsafe.bindings]]
+name = "RATE_LIMITER"
+type = "ratelimit"
+namespace_id = "1"
+simple = { limit = 60, period = 60 }

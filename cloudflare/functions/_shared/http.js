@@ -9,20 +9,31 @@ export function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
-      "Cache-Control": "no-store",
+      "Cache-Control": "no-store, no-cache, must-revalidate, private",
       "Content-Type": "application/json; charset=utf-8",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
       ...headers
     }
   });
 }
 
 export async function readJson(request) {
-  if (!(request.headers.get("content-type") || "").includes("application/json")) {
+  const contentType = request.headers.get("content-type") || "";
+  if (!contentType.includes("application/json")) {
     throw new HttpError(415, "Send the request as JSON.");
   }
+  const contentLength = request.headers.get("content-length");
+  if (contentLength && parseInt(contentLength, 10) > 65536) {
+    throw new HttpError(413, "Request body too large.");
+  }
   try {
-    return await request.json();
-  } catch {
+    const text = await request.text();
+    if (text.length > 65536) throw new HttpError(413, "Request body too large.");
+    return JSON.parse(text);
+  } catch (error) {
+    if (error instanceof HttpError) throw error;
     throw new HttpError(400, "The request body is not valid JSON.");
   }
 }
